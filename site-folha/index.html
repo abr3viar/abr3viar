@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folha de Pagamento — Projeto de Departamento Pessoal</title>
+  <meta name="description" content="Holerites de 3 departamentos, simulação de férias e rescisões com menos e mais de 1 ano. Tabelas 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f4c5c'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'>R$</text></svg>">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="#inicio" aria-label="Início">
+        <span class="marca-ico" aria-hidden="true">R$</span>
+        <span>Folha de Pagamento<small>Projeto · Tabelas <span data-ano></span></small></span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">☰</button>
+      <nav id="menu" class="menu" aria-label="Seções">
+        <a href="#inicio">Início</a>
+        <a href="#holerites">Holerites</a>
+        <a href="#ferias">Férias</a>
+        <a href="#rescisoes">Rescisões</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ================= INÍCIO / CAPA ================= -->
+    <section id="inicio" class="pagina" aria-labelledby="t-inicio">
+      <div class="capa doc-capa">
+        <p class="capa-inst" data-capa="instituicao"></p>
+        <p class="capa-sub"><span data-capa="curso"></span> · <span data-capa="turma"></span></p>
+        <h1 id="t-inicio">Projeto Folha de Pagamento</h1>
+        <p class="capa-disc" data-capa="disciplina"></p>
+        <dl class="capa-dados">
+          <div><dt>Professor(a)</dt><dd data-capa="professor"></dd></div>
+          <div><dt>Competência</dt><dd data-capa="competencia"></dd></div>
+          <div><dt>Integrantes</dt><dd><ul data-capa="integrantes"></ul></dd></div>
+        </dl>
+        <p class="capa-cidade" data-capa="cidadeAno"></p>
+      </div>
+
+      <div class="card">
+        <h2>O que o projeto pede e onde está</h2>
+        <div class="tabela-rolagem">
+          <table class="mapa">
+            <thead><tr><th>Item pedido</th><th>O que é</th><th>Onde ver</th></tr></thead>
+            <tbody>
+              <tr><td><strong>3 holerites (3 departamentos)</strong></td><td>Contracheque mensal de funcionários de áreas diferentes</td><td><a href="#holerites">Holerites</a> — Administrativo · Vendas · Produção</td></tr>
+              <tr><td><strong>Simulação de férias</strong></td><td>Pagamento de férias com 1/3, abono, médias e descontos</td><td><a href="#ferias">Férias</a> — 2 cenários lado a lado</td></tr>
+              <tr><td><strong>Demissão com menos de 1 ano</strong></td><td>Rescisão (TRCT) de quem trabalhou menos de 12 meses</td><td><a href="#rescisoes/menos1ano">Rescisões</a> — aba 1</td></tr>
+              <tr><td><strong>Demissão com mais de 1 ano</strong></td><td>Rescisão de quem trabalhou mais de 12 meses</td><td><a href="#rescisoes/mais1ano">Rescisões</a> — aba 2</td></tr>
+              <tr><td><strong>Todos os direitos, proventos e descontos</strong></td><td>Nada pode faltar</td><td>Quadro <em>✅ Conferência de direitos</em> no fim de cada documento</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="legenda" aria-label="Legenda de cores">
+          <span class="leg leg-p">Proventos / direitos</span>
+          <span class="leg leg-d">Descontos</span>
+          <span class="leg leg-e">Pago pela empresa, não descontado</span>
+          <span class="leg leg-i"><span class="info-ico" aria-hidden="true">i</span> Clique para ver “o que é”, base legal e cálculo</span>
+        </div>
+        <div class="acoes">
+          <a class="btn" href="#holerites">Ver documentos →</a>
+          <button class="btn btn-sec" type="button" data-print-all>🖨️ Imprimir / salvar PDF de todos os documentos</button>
+        </div>
+      </div>
+
+      <div class="card" id="tabelas">
+        <h2>Tabelas utilizadas: <span data-ano></span></h2>
+        <p class="muted">Todos os parâmetros ficam em <code>js/config.js</code>. Se o professor usar outra tabela, basta trocar lá.</p>
+        <div class="grade-tabelas" id="tabelas-conteudo"></div>
+      </div>
+    </section>
+
+    <!-- ================= HOLERITES ================= -->
+    <section id="holerites" class="pagina" aria-labelledby="t-hol" hidden>
+      <div class="titulo-pagina">
+        <h1 id="t-hol">Holerites — 3 departamentos</h1>
+        <p class="muted">Competência <span data-capa="competencia"></span> · <span data-dias></span></p>
+      </div>
+      <div class="abas" role="tablist" aria-label="Departamentos" data-abas="holerites"></div>
+      <div id="holerites-paineis"></div>
+    </section>
+
+    <!-- ================= FÉRIAS ================= -->
+    <section id="ferias" class="pagina" aria-labelledby="t-fer" hidden>
+      <div class="titulo-pagina">
+        <h1 id="t-fer">Simulação de férias</h1>
+        <p class="muted">Mesma funcionária do holerite Administrativo · cálculo separado do salário do mês</p>
+      </div>
+      <div id="ferias-doc"></div>
+      <div id="ferias-calc"></div>
+    </section>
+
+    <!-- ================= RESCISÕES ================= -->
+    <section id="rescisoes" class="pagina" aria-labelledby="t-res" hidden>
+      <div class="titulo-pagina">
+        <h1 id="t-res">Rescisões — dispensa sem justa causa</h1>
+        <p class="muted">Desligamento em 30/11/2026 · aviso prévio indenizado</p>
+      </div>
+      <div class="abas" role="tablist" aria-label="Rescisões" data-abas="rescisoes"></div>
+      <div id="rescisoes-paineis"></div>
+    </section>
+  </main>
+
+  <footer class="rodape-site">
+    <p>Trabalho acadêmico. Empresa e funcionários fictícios. Tabelas <span data-ano></span> (INSS, IRRF com redutor da Lei 15.270/2025, salário mínimo e salário-família).</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/calculos.js"></script>
+  <script src="js/holerite.js"></script>
+  <script src="js/ferias.js"></script>
+  <script src="js/rescisao.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
